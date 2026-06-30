@@ -1,0 +1,51 @@
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+	__start__([<p>__start__</p>]):::first
+	get_subject_relevance(get_subject_relevance)
+	filter_subject_noise(filter_subject_noise)
+	start_analysis(start_analysis)
+	get_request_type(get_request_type)
+	get_company_info(get_company_info)
+	get_product_area(get_product_area)
+	assess_urgency_risk(assess_urgency_risk)
+	join_analysis(join_analysis)
+	start_retrieval(start_retrieval)
+	vector_retrieval(vector_retrieval)
+	generate_grep_terms(generate_grep_terms)
+	grep_retrieval(grep_retrieval)
+	validate_docs(validate_docs)
+	escalate(escalate)
+	generate_response(generate_response)
+	generate_justification(generate_justification)
+	__end__([<p>__end__</p>]):::last
+	__start__ --> get_subject_relevance;
+	assess_urgency_risk --> join_analysis;
+	escalate --> generate_justification;
+	filter_subject_noise --> start_analysis;
+	generate_grep_terms --> grep_retrieval;
+	generate_response --> generate_justification;
+	get_company_info --> join_analysis;
+	get_product_area --> join_analysis;
+	get_request_type --> join_analysis;
+	get_subject_relevance -.-> filter_subject_noise;
+	get_subject_relevance -.-> start_analysis;
+	grep_retrieval --> validate_docs;
+	join_analysis -.-> escalate;
+	join_analysis -.-> start_retrieval;
+	start_analysis --> assess_urgency_risk;
+	start_analysis --> get_company_info;
+	start_analysis --> get_product_area;
+	start_analysis --> get_request_type;
+	start_retrieval --> generate_grep_terms;
+	start_retrieval --> vector_retrieval;
+	validate_docs -.-> escalate;
+	validate_docs -.-> generate_response;
+	vector_retrieval --> validate_docs;
+	generate_justification --> __end__;
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc

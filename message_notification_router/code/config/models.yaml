@@ -1,0 +1,11 @@
+primary:
+  text_large: openai/gpt-oss-120b
+  text_small: openai/gpt-oss-20b
+  vision: meta/llama-3.2-90b-vision-instruct
+fallback:
+  text: llama-3.3-70b-versatile
+  whisper: whisper-large-v3-turbo
+retry:
+  max_attempts: 3
+  base_delay_seconds: 1
+  max_delay_seconds: 8

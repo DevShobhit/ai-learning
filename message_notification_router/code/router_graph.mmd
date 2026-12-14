@@ -1,0 +1,55 @@
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+	__start__([<p>__start__</p>]):::first
+	normalize_text_and_build_indexes(normalize_text_and_build_indexes)
+	run_parallel_safety_detectors(run_parallel_safety_detectors)
+	combine_safety_scores(combine_safety_scores)
+	apply_safety_block(apply_safety_block)
+	extract_features(extract_features)
+	detect_repetition_spam(detect_repetition_spam)
+	classify_message_type(classify_message_type)
+	evaluate_hard_gates(evaluate_hard_gates)
+	select_processing_path(select_processing_path)
+	decide_action_deterministic(decide_action_deterministic)
+	extract_media_content(extract_media_content)
+	scan_media_for_injections(scan_media_for_injections)
+	assemble_llm_context(assemble_llm_context)
+	invoke_llm_with_retry(invoke_llm_with_retry)
+	parse_and_validate_llm_output(parse_and_validate_llm_output)
+	select_evidence_cascade(select_evidence_cascade)
+	calibrate_confidence(calibrate_confidence)
+	generate_reason_template(generate_reason_template)
+	validate_output_row(validate_output_row)
+	write_output_csv(write_output_csv)
+	__end__([<p>__end__</p>]):::last
+	__start__ --> normalize_text_and_build_indexes;
+	apply_safety_block --> generate_reason_template;
+	assemble_llm_context --> invoke_llm_with_retry;
+	calibrate_confidence --> generate_reason_template;
+	classify_message_type --> evaluate_hard_gates;
+	combine_safety_scores -. &nbsp;veto&nbsp; .-> apply_safety_block;
+	combine_safety_scores -. &nbsp;continue&nbsp; .-> extract_features;
+	decide_action_deterministic --> select_evidence_cascade;
+	detect_repetition_spam --> classify_message_type;
+	evaluate_hard_gates --> select_processing_path;
+	extract_features --> detect_repetition_spam;
+	extract_media_content --> scan_media_for_injections;
+	generate_reason_template --> validate_output_row;
+	invoke_llm_with_retry --> parse_and_validate_llm_output;
+	normalize_text_and_build_indexes --> run_parallel_safety_detectors;
+	parse_and_validate_llm_output --> select_evidence_cascade;
+	run_parallel_safety_detectors --> combine_safety_scores;
+	scan_media_for_injections --> assemble_llm_context;
+	select_evidence_cascade --> calibrate_confidence;
+	select_processing_path -. &nbsp;llm_reserve&nbsp; .-> assemble_llm_context;
+	select_processing_path -. &nbsp;deterministic&nbsp; .-> decide_action_deterministic;
+	select_processing_path -. &nbsp;media&nbsp; .-> extract_media_content;
+	validate_output_row --> write_output_csv;
+	write_output_csv --> __end__;
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc

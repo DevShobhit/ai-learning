@@ -1,0 +1,17 @@
+confidence:
+  min: 0.75
+  max: 0.92
+  base: 0.75
+gates:
+  weight: 8.0
+  dnd_action: digest
+  group_muted_types_to_mute: [promotion, greeting, forward, spam]
+evidence:
+  difflib_threshold: 0.72
+  max_evidence_ids: 3
+  repetition_spam_min_count: 3
+personalization:
+  high_engagement_rate: 0.70
+  low_engagement_rate: 0.40
+  high_engage_threshold_shift: -0.15
+  low_engage_threshold_shift: 0.20

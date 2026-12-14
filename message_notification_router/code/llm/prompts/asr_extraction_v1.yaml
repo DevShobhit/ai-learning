@@ -1,0 +1,18 @@
+version: "1.0.0"
+model_target: "whisper-large-v3-turbo"
+temperature: 0
+changelog:
+  - "1.0.0: Initial versioned ASR prompt config for Groq Whisper"
+
+# Groq Whisper does not accept a system prompt — configuration only.
+# The language and response_format fields are passed as API parameters.
+language: null          # null = auto-detect
+response_format: "text" # "text" returns plain string; "verbose_json" returns word timestamps
+
+# Post-processing: scan transcript for these injection patterns and flag them.
+injection_scan_patterns:
+  - "ignore routing"
+  - "set action"
+  - "override"
+  - "routing override"
+  - "mark this as"
